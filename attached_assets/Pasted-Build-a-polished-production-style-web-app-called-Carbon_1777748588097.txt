@@ -1,0 +1,418 @@
+Build a polished, production-style web app called “Carbon Crime Scene”.
+
+Carbon Crime Scene is a satellite-powered climate investigation platform that turns suspicious thermal activity and possible carbon-emission events into public evidence cases.
+
+This is not a generic sustainability dashboard. The app should feel like a forensic investigation platform for climate accountability.
+
+CORE CONCEPT
+Carbon emissions are often invisible. Carbon Crime Scene makes them investigable.
+
+The app should let users:
+- view suspicious industrial hotspots on a map
+- open “case files” for facilities
+- compare before/after thermal evidence
+- view anomaly scores
+- read AI-generated investigation summaries
+- generate shareable “Carbon Receipt” evidence cards
+
+TARGET USERS
+- climate journalists
+- ESG analysts
+- NGOs
+- regulators
+- climate researchers
+- sustainability teams
+
+IMPORTANT PRODUCT POSITIONING
+This app should feel like:
+- a detective dashboard
+- a forensic evidence platform
+- a climate accountability engine
+
+Avoid making it look like a boring admin panel or generic chart dashboard.
+
+TECH STACK
+Use:
+- React
+- Tailwind CSS
+- Framer Motion
+- simple state management with React state
+- optional localStorage
+- Recharts for graphs if useful
+- Leaflet or Mapbox for the map (if map integration is too complex, simulate a map layout with clickable hotspot cards)
+
+No backend is required for MVP.
+Use local mock data for facilities, incidents, and evidence.
+
+APP NAME
+Carbon Crime Scene
+
+TAGLINE
+“Expose invisible emissions.”
+
+Alternative supporting copy:
+“Carbon emissions are invisible. Carbon Crime Scene turns thermal anomalies into evidence.”
+“Put carbon waste under investigation.”
+“Every thermal anomaly leaves a trail.”
+
+DESIGN STYLE
+The visual design should feel like a premium forensic intelligence platform.
+
+Use:
+- dark charcoal / black background
+- red alert accents
+- thermal orange/yellow highlights
+- white/light gray text
+- glassmorphism panels
+- subtle glow effects
+- sharp premium layout
+- modern investigative aesthetic
+
+COLOR PALETTE
+- background black: #0B0B0D
+- dark charcoal: #15171B
+- deep slate: #1E232A
+- alert red: #D72638
+- thermal orange: #FF7A00
+- thermal yellow: #FFD166
+- white: #F5F7FA
+- muted gray: #9AA4B2
+
+DESIGN REQUIREMENTS
+The app must feel visually impressive and premium.
+Use:
+- animated glow on hotspots
+- hover effects
+- smooth transitions
+- soft shadows
+- elegant cards
+- glass panels
+- bold typography
+- subtle line dividers
+- severity badges
+- animated loading states
+- mobile responsiveness
+
+APP STRUCTURE
+Create the following screens / views:
+
+1. Landing Page
+2. Hotspot Map Dashboard
+3. Case Feed
+4. Facility Detail / Case File Page
+5. Carbon Receipt Modal or Card
+6. About / How It Works section
+
+LANDING PAGE
+Create a visually strong hero section.
+
+Hero title:
+“Carbon Crime Scene”
+
+Hero subtitle:
+“Expose invisible emissions.”
+
+Hero description:
+“Carbon Crime Scene turns suspicious thermal activity into public evidence. Investigate industrial hotspots, analyze anomalies, and generate climate accountability case files.”
+
+Hero buttons:
+- “Open Hotspot Radar”
+- “View Sample Case”
+
+Hero background:
+- dark atmosphere
+- subtle animated thermal heat gradients
+- map-like dot grid or abstract satellite pattern
+- glowing red/orange hotspot pulses
+
+Below the hero, add sections:
+
+SECTION 1: How It Works
+3-step cards:
+1. Detect anomalies
+2. Investigate the evidence
+3. Share the carbon receipt
+
+SECTION 2: Why It Matters
+Use this copy:
+“Most emissions are invisible to the public. Carbon Crime Scene transforms heat anomalies into evidence people can inspect, question, and share.”
+
+SECTION 3: What You Can Investigate
+Show cards:
+- Refineries
+- Power Plants
+- Cement Plants
+- Steel Plants
+- Ports
+- Data Centers
+- Industrial Zones
+
+SECTION 4: Sample Cases
+Show 3 sample case cards:
+- “Night-time spike at Delta Refinery”
+- “Abnormal output at East Steel Works”
+- “Repeated flare pattern at North Basin”
+
+HOTSPOT MAP DASHBOARD
+Create a dashboard page called “Hotspot Radar”.
+
+Top section:
+- page title: Hotspot Radar
+- filter chips:
+  - All
+  - Refineries
+  - Power Plants
+  - Cement
+  - Steel
+  - Ports
+  - Data Centers
+- date filter placeholder
+- severity legend:
+  - low
+  - medium
+  - high
+  - critical
+
+Main content:
+- interactive map if possible
+- otherwise a map-style panel with plotted hotspot markers
+- markers should glow based on severity
+
+Hotspots should be clickable.
+
+Also include a side panel or lower panel with a “Case Feed” list showing recent suspicious incidents.
+
+CASE FEED
+Create a list of recent cases.
+
+Each case card includes:
+- incident title
+- facility name
+- country
+- date
+- severity badge
+- anomaly score
+- one-line summary
+- button: “Investigate”
+
+Example case titles:
+- “Suspicious Night Heat Spike”
+- “Possible Repeated Flaring”
+- “Sudden Thermal Ramp-Up”
+- “After-Hours Activity Detected”
+- “Unusual Production Pattern”
+
+FACILITY DETAIL PAGE
+This is the most important page.
+
+Create a detailed “Case File” layout for a selected facility.
+
+The page should include:
+
+HEADER
+- facility name
+- facility type
+- country
+- risk badge
+- anomaly score
+- status label: Under Watch / Suspicious / Improving / Critical
+
+SUMMARY PANEL
+Add an AI-style investigation summary.
+Example:
+“Thermal activity at this facility has increased significantly during recent monitoring periods, especially during night-time hours. The detected pattern may indicate intensified production, flaring, or abnormal operational activity.”
+
+EVIDENCE BOARD
+Create a visually strong evidence section with:
+- before image
+- after image
+- comparison slider or side-by-side cards
+- labels: Before / After
+- evidence notes
+- confidence indicator
+
+THERMAL TREND
+Add a small line or bar chart showing:
+- 7-day or 30-day thermal activity trend
+- anomaly markers on certain dates
+
+INCIDENT TIMELINE
+Create a vertical timeline with entries like:
+- Mar 12 — baseline thermal increase detected
+- Mar 14 — repeated night-time anomaly
+- Mar 16 — abnormal peak activity
+- Mar 18 — sustained elevated output
+- Mar 20 — alert escalated
+
+POSSIBLE EXPLANATIONS
+Create a section with chips/cards:
+- Production ramp-up
+- Possible flaring
+- Waste heat leakage
+- Irregular night operations
+- Equipment stress
+- Unverified operational event
+
+VERDICT PANEL
+Add a serious-looking panel:
+Title: “Preliminary Verdict”
+Verdict options:
+- Suspicious
+- Needs further review
+- Likely operational anomaly
+- Activity appears reduced
+- Inconclusive
+
+Add a confidence meter:
+- Low
+- Medium
+- High
+
+CARBON RECEIPT BUTTON
+Add a button:
+“Generate Carbon Receipt”
+
+CARBON RECEIPT
+When user clicks “Generate Carbon Receipt”, open a modal or panel showing a beautiful shareable report card.
+
+Fields:
+- Carbon Receipt
+- Facility Name
+- Location
+- Incident Type
+- Date
+- Anomaly Score
+- Severity
+- Confidence
+- AI Verdict
+- Short Summary
+
+Example summary:
+“Thermal evidence suggests a suspicious night-time activity spike consistent with increased industrial output or flare-related heat release.”
+
+Buttons:
+- Copy Link
+- Download Report
+- Share Case
+
+For MVP:
+- Copy Link can show a toast notification
+- Download Report can show “Export coming soon”
+- Share Case can show a toast
+
+DATA MODEL
+Use mock local data.
+
+Create at least 6 facilities and 10 incidents.
+
+Each facility object should have:
+- id
+- name
+- type
+- country
+- lat
+- lng
+- description
+- status
+- anomalyScore
+- severity
+
+Each incident object should have:
+- id
+- facilityId
+- title
+- date
+- anomalyScore
+- severity
+- summary
+- possibleCause
+- confidence
+- imageBefore
+- imageAfter
+- verdict
+
+EXAMPLE FACILITIES
+Use examples like:
+1. Delta Refinery — Refinery — UAE
+2. East Steel Works — Steel Plant — Germany
+3. North Basin Gas Field — Oil & Gas — Algeria
+4. Port Meridian Terminal — Port — Singapore
+5. Red Valley Cement — Cement Plant — Turkey
+6. NovaGrid Data Center — Data Center — Netherlands
+
+Use placeholder thermal imagery or abstract satellite-like images.
+If needed, use dark gradient boxes with orange/red heat overlays to simulate thermal satellite snapshots.
+
+COMPONENTS
+Use a clean component structure like:
+
+src/
+  App.jsx
+  main.jsx
+  index.css
+  data/
+    facilities.js
+    incidents.js
+  components/
+    Navbar.jsx
+    LandingPage.jsx
+    HotspotMap.jsx
+    CaseFeed.jsx
+    FacilityDetail.jsx
+    EvidenceBoard.jsx
+    ThermalChart.jsx
+    IncidentTimeline.jsx
+    VerdictPanel.jsx
+    CarbonReceiptModal.jsx
+    SeverityBadge.jsx
+    Toast.jsx
+
+If faster, combine components, but keep code clean.
+
+INTERACTIONS
+Add:
+- hover glow on hotspot markers
+- animated transitions between pages
+- modal transitions
+- smooth scrolling
+- subtle pulsing dots on map
+- loading animation for report generation
+- toast notifications for copy/share actions
+
+COPYWRITING
+Use strong, serious copy.
+
+Examples:
+- “Every thermal anomaly leaves a trail.”
+- “Industrial heat can be investigated.”
+- “Most emissions are invisible. Evidence should not be.”
+- “Public climate accountability starts with visible proof.”
+- “Suspicion is not a verdict. Evidence is where it begins.”
+
+MOBILE RESPONSIVENESS
+Make the app work well on mobile:
+- stacked layout
+- responsive cards
+- simplified map section
+- readable typography
+
+MVP GOAL
+When I run the app, I should be able to:
+1. See a premium landing page
+2. Open the hotspot radar
+3. Click a suspicious facility
+4. View a case file with evidence
+5. Compare before/after thermal visuals
+6. Read the AI investigation summary
+7. Generate a Carbon Receipt share card
+
+IMPORTANT
+Do not build a generic sustainability app.
+Do not make it look like a plain dashboard.
+Make it feel like a climate investigation product with a powerful visual identity.
+Focus especially on:
+- facility detail page
+- evidence board
+- carbon receipt
+- hotspot radar
+- dark forensic design
