@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Satellite, Search, FileSignature } from "lucide-react";
@@ -23,7 +24,7 @@ const steps = [
 
 const principles = [
   "Most emissions are invisible. Evidence should not be.",
-  "Suspicion is not a verdict. Evidence is where it begins.",
+  "Suspicion is not a verdict. It is where investigation begins.",
   "Public climate accountability starts with visible proof.",
   "Industrial heat can be investigated.",
 ];
@@ -110,6 +111,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

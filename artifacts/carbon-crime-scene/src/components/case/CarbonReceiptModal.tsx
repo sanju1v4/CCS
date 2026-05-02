@@ -1,5 +1,5 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Facility, Incident } from "@/data/mockData";
+import { DISCLAIMER, Facility, Incident } from "@/data/mockData";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -29,20 +29,20 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
       setDone(false);
       return;
     }
-    const intervals: ReturnType<typeof setTimeout>[] = [];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
     stages.forEach((_, i) => {
-      intervals.push(setTimeout(() => setStage(i + 1), (i + 1) * 350));
+      timeouts.push(setTimeout(() => setStage(i + 1), (i + 1) * 200));
     });
-    intervals.push(setTimeout(() => setDone(true), stages.length * 350 + 300));
-    return () => intervals.forEach(clearTimeout);
+    timeouts.push(setTimeout(() => setDone(true), stages.length * 200 + 300));
+    return () => timeouts.forEach(clearTimeout);
   }, [open]);
 
-  const receiptId = `CCS-${facility.id.replace("fac-", "").padStart(4, "0")}-${incident.id.replace("inc-", "").padStart(4, "0")}`;
+  const receiptId = `CCS-${incident.caseNumber.replace(/\D/g, "")}`;
   const issued = new Date().toISOString().replace("T", " ").split(".")[0] + " UTC";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl bg-background border-border/60 p-0 overflow-hidden">
+      <DialogContent className="sm:max-w-2xl bg-background border-destructive/40 p-0 overflow-hidden shadow-[0_0_40px_rgba(255,122,0,0.25)]">
         <AnimatePresence mode="wait">
           {!done ? (
             <motion.div
@@ -70,7 +70,7 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
                 </div>
               </div>
               <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                ANALYZING EVIDENCE
+                Generating evidence receipt…
               </div>
               <div className="space-y-1 w-full max-w-xs">
                 {stages.map((s, i) => (
@@ -94,10 +94,13 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
               exit={{ opacity: 0 }}
               className="relative"
             >
-              {/* Thermal gradient border */}
-              <div className="absolute inset-0 pointer-events-none rounded-md" style={{
-                background: "linear-gradient(135deg, rgba(255,122,0,0.25), transparent 35%, transparent 65%, rgba(215,38,56,0.25))",
-              }} />
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(255,122,0,0.18), transparent 35%, transparent 65%, rgba(215,38,56,0.22))",
+                }}
+              />
               <div className="relative p-6 sm:p-8">
                 <div className="flex items-center justify-between border-b border-border/60 pb-4 mb-5">
                   <div>
@@ -105,7 +108,10 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
                       CARBON RECEIPT
                     </div>
                     <div className="text-2xl font-semibold tracking-tight">
-                      Evidence Certificate
+                      Public Evidence Summary
+                    </div>
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
+                      For climate accountability
                     </div>
                   </div>
                   <div className="text-right">
@@ -113,32 +119,40 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
                       Receipt ID
                     </div>
                     <div className="font-mono text-xs text-foreground">{receiptId}</div>
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-2">
+                      {incident.caseNumber}
+                    </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
                   <Field label="Facility" value={facility.name} />
-                  <Field label="Location" value={`${facility.country}`} mono />
+                  <Field label="Location" value={`${facility.city}, ${facility.country}`} />
+                  <Field label="Industry Type" value={facility.type} />
                   <Field label="Incident Type" value={incident.title} />
-                  <Field label="Date" value={incident.date.split("T")[0]} mono />
+                  <Field
+                    label="Date / Time"
+                    value={`${incident.date} · ${incident.time}`}
+                    mono
+                  />
                   <Field
                     label="Anomaly Score"
                     value={`${incident.anomalyScore} / 100`}
                     mono
                     accent
                   />
-                  <Field label="Severity" value={incident.severity.toUpperCase()} mono accent />
+                  <Field label="Severity" value={incident.severity} mono accent />
                   <Field label="Confidence" value={incident.confidence} mono />
-                  <Field label="AI Verdict" value={incident.verdict} />
+                  <Field label="Preliminary Verdict" value={incident.verdict} />
+                  <Field label="Possible Cause" value={incident.possibleCause} />
                 </div>
 
                 <div className="mt-6 p-4 border-l-2 border-primary bg-card/40 rounded-r-md">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                    Investigator Summary
+                    AI Investigation Summary
                   </div>
                   <p className="text-sm text-foreground/90 leading-relaxed">
-                    Thermal evidence suggests a {incident.severity}-severity event consistent with{" "}
-                    {incident.possibleCause.toLowerCase()}. {incident.summary}
+                    {incident.aiSummary}
                   </p>
                 </div>
 
@@ -147,24 +161,37 @@ export function CarbonReceiptModal({ open, onOpenChange, facility, incident }: P
                   <span>SIG · 0x{receiptId.toLowerCase().replace(/-/g, "")}</span>
                 </div>
 
-                <div className="mt-6 grid grid-cols-3 gap-2">
+                <div className="mt-2 font-mono text-[9px] uppercase tracking-widest text-muted-foreground/60">
+                  Generated by Carbon Crime Scene — Expose invisible emissions.
+                </div>
+                <div className="mt-2 text-[10px] text-muted-foreground/70 leading-relaxed">
+                  {DISCLAIMER}
+                </div>
+
+                <div className="mt-6 grid grid-cols-4 gap-2">
                   <button
-                    onClick={() => toast.success("Link copied to clipboard")}
+                    onClick={() => toast.success("Case link copied")}
                     className="px-3 py-2 text-xs font-mono uppercase tracking-widest border border-border hover:border-primary hover:text-primary transition-colors"
                   >
                     Copy Link
                   </button>
                   <button
-                    onClick={() => toast("Export coming soon")}
+                    onClick={() => toast("Report export coming soon")}
                     className="px-3 py-2 text-xs font-mono uppercase tracking-widest border border-border hover:border-primary hover:text-primary transition-colors"
                   >
                     Download
                   </button>
                   <button
-                    onClick={() => toast.success("Share dialog opened")}
+                    onClick={() => toast.success("Carbon Receipt ready to share")}
                     className="px-3 py-2 text-xs font-mono uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                   >
                     Share Case
+                  </button>
+                  <button
+                    onClick={() => onOpenChange(false)}
+                    className="px-3 py-2 text-xs font-mono uppercase tracking-widest border border-border hover:border-destructive hover:text-destructive transition-colors"
+                  >
+                    Close
                   </button>
                 </div>
               </div>

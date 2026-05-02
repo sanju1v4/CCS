@@ -1,23 +1,26 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { mockFacilities, mockIncidents, Severity } from "@/data/mockData";
+import { Footer } from "@/components/layout/Footer";
+import { facilities, incidents, Severity } from "@/data/mockData";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 
-const SEV_FILTERS: Array<Severity | "all"> = ["all", "low", "medium", "high", "critical"];
+const SEV_FILTERS: Array<Severity | "All"> = ["All", "Low", "Medium", "High", "Critical"];
 
 export default function CaseFeedPage() {
-  const [sev, setSev] = useState<Severity | "all">("all");
+  const [sev, setSev] = useState<Severity | "All">("All");
   const [q, setQ] = useState("");
 
-  const incidents = useMemo(() => {
-    return mockIncidents
-      .filter((i) => (sev === "all" ? true : i.severity === sev))
+  const list = useMemo(() => {
+    return incidents
+      .filter((i) => (sev === "All" ? true : i.severity === sev))
       .filter((i) =>
         q.trim() === ""
           ? true
-          : (i.title + i.summary + i.possibleCause).toLowerCase().includes(q.toLowerCase()),
+          : (i.title + i.summary + i.possibleCause + i.aiSummary)
+              .toLowerCase()
+              .includes(q.toLowerCase()),
       )
       .sort((a, b) => +new Date(b.date) - +new Date(a.date));
   }, [sev, q]);
@@ -33,7 +36,7 @@ export default function CaseFeedPage() {
           className="mb-8"
         >
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-primary mb-2">
-            EVIDENCE LEDGER · {mockIncidents.length} TOTAL CASES
+            EVIDENCE LEDGER · {incidents.length} TOTAL CASES
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Case Feed</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl">
@@ -49,7 +52,7 @@ export default function CaseFeedPage() {
             placeholder="Search incidents, causes, or summaries..."
             className="flex-1 min-w-[240px] bg-card/40 border border-border/60 px-3 py-2 text-sm font-mono placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary"
           />
-          <div className="flex gap-1">
+          <div className="flex gap-1 flex-wrap">
             {SEV_FILTERS.map((s) => (
               <button
                 key={s}
@@ -67,8 +70,8 @@ export default function CaseFeedPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {incidents.map((i, idx) => {
-            const f = mockFacilities.find((f) => f.id === i.facilityId)!;
+          {list.map((i, idx) => {
+            const f = facilities.find((f) => f.id === i.facilityId)!;
             return (
               <motion.div
                 key={i.id}
@@ -78,10 +81,10 @@ export default function CaseFeedPage() {
               >
                 <Link href={`/case/${i.facilityId}`}>
                   <div className="group p-5 border border-border/60 bg-card/40 backdrop-blur hover:border-primary/60 hover:shadow-[0_0_20px_rgba(255,122,0,0.15)] transition-all cursor-pointer h-full">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        {i.id.toUpperCase()} · {i.date.split("T")[0]}
-                      </div>
+                    <div className="flex items-center justify-between mb-3 font-mono text-[10px] uppercase tracking-widest">
+                      <span className="text-primary">
+                        {i.caseNumber} · {i.severity} · {i.anomalyScore} ANOMALY
+                      </span>
                       <SeverityBadge severity={i.severity} />
                     </div>
                     <h3 className="text-lg font-semibold mb-1 group-hover:text-primary transition-colors">
@@ -92,13 +95,8 @@ export default function CaseFeedPage() {
                     </div>
                     <p className="text-sm text-foreground/80 line-clamp-2 mb-4">{i.summary}</p>
                     <div className="flex items-center justify-between pt-3 border-t border-border/40">
-                      <div className="flex items-center gap-3">
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                          Anomaly
-                        </div>
-                        <div className="font-mono text-lg text-primary font-bold">
-                          {i.anomalyScore}
-                        </div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                        {i.date} · {i.time} · Confidence {i.confidence}
                       </div>
                       <div className="font-mono text-[11px] uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">
                         Investigate →
@@ -111,6 +109,7 @@ export default function CaseFeedPage() {
           })}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

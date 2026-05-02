@@ -1,0 +1,1182 @@
+Build a polished, production-quality React web app called “Carbon Crime Scene”.
+
+Carbon Crime Scene is a forensic climate intelligence platform that converts suspicious thermal activity into public evidence cases. It uses simulated SatVu-style satellite heat data to let users explore industrial hotspots, inspect anomaly timelines, compare before-and-after thermal visuals, read AI-generated investigation summaries, and export shareable Carbon Receipts for climate accountability.
+
+This is NOT a generic sustainability dashboard.
+This should feel like:
+- a detective dashboard
+- a forensic evidence platform
+- a climate accountability engine
+- Bloomberg Terminal + satellite intelligence + crime investigation board
+
+The app must be visually impressive, dark, serious, cinematic, and premium.
+
+APP NAME
+Carbon Crime Scene
+
+MAIN TAGLINE
+Expose invisible emissions.
+
+SECONDARY TAGLINES
+Use these throughout the app:
+- Carbon emissions are invisible. Industrial heat leaves evidence.
+- Every thermal anomaly leaves a trail.
+- Put carbon waste under investigation.
+- Most emissions are invisible. Evidence should not be.
+- Suspicion is not a verdict. It is where investigation begins.
+
+CORE PRODUCT CONCEPT
+Carbon emissions and industrial activity are often hidden from public view. But refineries, power plants, cement plants, steel plants, ports, gas fields, and data centers create thermal signals. Carbon Crime Scene turns abnormal heat activity into investigation-ready case files.
+
+Users should be able to:
+1. Open a landing page
+2. Launch a Hotspot Radar dashboard
+3. See glowing industrial hotspots
+4. Browse a Case Feed of suspicious thermal incidents
+5. Click a facility
+6. View a detailed Case File
+7. Compare before/after thermal evidence
+8. View anomaly score and thermal trend
+9. Read an AI-style investigation summary
+10. Generate a shareable Carbon Receipt
+
+IMPORTANT DISCLAIMER
+The MVP uses simulated SatVu-style thermal intelligence for demonstration purposes. The app highlights suspicious patterns for investigation and does not make final legal, regulatory, or scientific emissions determinations.
+
+Put this disclaimer in the footer and inside the case file:
+“This MVP uses simulated SatVu-style thermal intelligence for demonstration purposes. Carbon Crime Scene highlights suspicious patterns for investigation and does not make final legal or regulatory determinations.”
+
+TECH STACK
+Use:
+- React
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Recharts
+- lucide-react icons
+- React state for navigation
+- local mock data
+- optional localStorage for saved cases or viewed cases
+
+No backend is needed.
+No authentication is needed.
+No real API integration is needed.
+Do not require an OpenAI API key.
+Do not require real SatVu access.
+
+Use mock data and simulated thermal visuals.
+
+INSTALL DEPENDENCIES
+Use:
+npm install framer-motion recharts lucide-react
+
+Optional:
+Only use Leaflet/react-leaflet if easy. If map integration causes problems, create a custom fake radar map panel with absolute-positioned glowing hotspot markers.
+
+APP ROUTING
+Do not overcomplicate routing.
+Use React state in App.jsx:
+- view = “landing”
+- view = “radar”
+- view = “case”
+- selectedFacilityId
+- selectedIncidentId
+
+Clicking buttons changes views.
+
+RECOMMENDED FILE STRUCTURE
+Create:
+
+src/
+  main.jsx
+  App.jsx
+  index.css
+  data/
+    mockData.js
+  components/
+    Navbar.jsx
+    LandingPage.jsx
+    HotspotRadar.jsx
+    FakeMapPanel.jsx
+    CaseFeed.jsx
+    FacilityDetail.jsx
+    EvidenceBoard.jsx
+    ThermalTrendChart.jsx
+    IncidentTimeline.jsx
+    VerdictPanel.jsx
+    CarbonReceiptModal.jsx
+    SeverityBadge.jsx
+    Toast.jsx
+    Footer.jsx
+
+If needed, combine components, but keep code clean and readable.
+
+VISUAL DESIGN DIRECTION
+The app should look like a serious forensic intelligence platform.
+
+Use a dark, investigative, premium aesthetic:
+- black background
+- charcoal cards
+- red alert accents
+- thermal orange/yellow glow
+- glassmorphism panels
+- map grid overlays
+- subtle satellite scan lines
+- glowing hotspot markers
+- severity badges
+- strong typography
+- smooth motion
+
+COLOR PALETTE
+Use these colors:
+- background black: #0B0B0D
+- dark charcoal: #15171B
+- deep slate: #1E232A
+- alert red: #D72638
+- deep red: #8F1D2C
+- thermal orange: #FF7A00
+- thermal yellow: #FFD166
+- white: #F5F7FA
+- muted gray: #9AA4B2
+- dark green for improving: #16A34A
+- warning amber: #F59E0B
+
+TYPOGRAPHY
+Use a clean modern font stack:
+Inter, system-ui, sans-serif.
+
+Visual hierarchy:
+- large bold hero title
+- uppercase small labels for forensic sections
+- strong numeric anomaly scores
+- compact intelligence-style metadata
+
+GLOBAL CSS REQUIREMENTS
+Add custom CSS for:
+- dark background
+- radial thermal gradients
+- glowing hotspot pulse
+- glass panel utility
+- red glow utility
+- thermal glow utility
+- scanline overlay
+- animated map grid
+- modal backdrop
+- scrollbar polish
+
+Example utilities to include:
+
+body {
+  margin: 0;
+  background: #0B0B0D;
+  color: #F5F7FA;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.glass-panel {
+  background: rgba(21, 23, 27, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.thermal-glow {
+  box-shadow: 0 0 30px rgba(255, 122, 0, 0.45);
+}
+
+.red-glow {
+  box-shadow: 0 0 30px rgba(215, 38, 56, 0.35);
+}
+
+@keyframes pulseHotspot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.hotspot-pulse {
+  animation: pulseHotspot 1.8s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scan-line {
+  animation: scanMove 4s infinite linear;
+}
+
+LANDING PAGE
+Create a visually strong landing page.
+
+Hero section:
+- Full-screen or near full-screen height
+- Dark satellite/radar-inspired animated background
+- Glowing red/orange thermal blobs
+- Subtle grid or dot pattern
+- Pulsing hotspot dots
+
+Hero title:
+“Carbon Crime Scene”
+
+Hero subtitle:
+“Expose invisible emissions.”
+
+Hero description:
+“Most carbon activity is hidden from public view. Carbon Crime Scene turns suspicious thermal signals into investigation-ready evidence, helping journalists, NGOs, researchers, and regulators inspect industrial hotspots before the story disappears.”
+
+Hero CTA buttons:
+1. “Open Hotspot Radar”
+2. “View Sample Case”
+
+Small line under buttons:
+“Satellite-style thermal intelligence. AI-generated case files. Public climate accountability.”
+
+When “Open Hotspot Radar” is clicked:
+- set view to radar
+
+When “View Sample Case” is clicked:
+- open Delta Refinery case file
+
+Landing Page Section 1: Problem
+Title:
+“Emissions are invisible. Evidence should not be.”
+
+Body:
+“Factories, refineries, ports, gas fields, and data centers can release or waste huge amounts of energy without the public ever seeing it. Traditional reports arrive late, are self-reported, and often hide the operational details that matter most.”
+
+Add second paragraph:
+“Carbon Crime Scene changes that by turning abnormal heat activity into visible, inspectable case files.”
+
+Landing Page Section 2: How It Works
+Title:
+“From thermal anomaly to public evidence in three steps”
+
+Create 3 cards:
+
+Card 1:
+Title:
+“1. Detect suspicious heat”
+Body:
+“Scan industrial hotspots for unusual thermal patterns such as night-time spikes, sudden ramp-ups, repeated flaring signals, or unexpected operational activity.”
+
+Card 2:
+Title:
+“2. Build the case file”
+Body:
+“Each anomaly becomes an investigation page with before/after evidence, timeline, thermal trend, anomaly score, possible explanations, and AI-generated summary.”
+
+Card 3:
+Title:
+“3. Generate a Carbon Receipt”
+Body:
+“Export a shareable evidence card that summarizes what happened, where it happened, how severe it was, and why it deserves attention.”
+
+Landing Page Section 3: What Can Be Investigated
+Title:
+“Every industrial hotspot tells a story”
+
+Create cards for:
+1. Refineries
+Text:
+“Spot suspicious heat spikes, shutdowns, restarts, and possible flare-related activity.”
+
+2. Power Plants
+Text:
+“Track operational changes, abnormal output, and unexpected thermal intensity.”
+
+3. Cement Plants
+Text:
+“Monitor heat-heavy production sites where emissions are difficult to verify publicly.”
+
+4. Steel Plants
+Text:
+“Identify sudden thermal ramp-ups and high-intensity production patterns.”
+
+5. Ports
+Text:
+“Reveal after-hours activity, idling heat signatures, and logistics-related anomalies.”
+
+6. Data Centers
+Text:
+“Track the heat behind cloud infrastructure, AI workloads, and cooling demand.”
+
+Landing Page Section 4: Product Philosophy
+Title:
+“Suspicion is not a verdict. It is where investigation begins.”
+
+Body:
+“Carbon Crime Scene does not claim guilt from a single image. It organizes signals, patterns, and evidence so humans can investigate faster. The goal is not accusation. The goal is accountability.”
+
+Landing Page Section 5: Sample Cases
+Title:
+“Recent case files”
+
+Show 3 case cards:
+1. Delta Refinery — Suspicious Night Heat Spike
+Text:
+“Thermal activity increased sharply after midnight across multiple observation windows.”
+
+2. East Steel Works — Sudden Thermal Ramp-Up
+Text:
+“A facility-level heat pattern suggests a significant operational increase compared with baseline activity.”
+
+3. North Basin Gas Field — Possible Repeated Flaring
+Text:
+“Recurring high-intensity heat points were detected near flare infrastructure.”
+
+Each card has button:
+“Investigate”
+
+Landing Page Final CTA
+Title:
+“Put carbon waste under investigation.”
+
+Body:
+“Open the Hotspot Radar and inspect the first case file.”
+
+Button:
+“Launch Investigation”
+
+NAVBAR
+Create a premium fixed or sticky navbar.
+
+Left:
+- small icon: radar/crosshair/search icon
+- Carbon Crime Scene
+
+Right:
+- Hotspot Radar
+- Cases
+- How It Works
+- Launch Investigation button
+
+Clicking Hotspot Radar opens radar view.
+Clicking Launch Investigation opens radar view.
+
+HOTSPOT RADAR PAGE
+Create a dashboard page called “Hotspot Radar”.
+
+Top header:
+Title:
+“Hotspot Radar”
+
+Subtitle:
+“Industrial facilities with suspicious thermal activity, ranked by anomaly score.”
+
+Stats cards at top:
+1. Active cases: 10
+2. Critical sites: 2
+3. Average anomaly score: calculate or hardcode 79
+4. Facilities monitored: 6
+
+Filter chips:
+- All
+- Refineries
+- Power Plants
+- Cement
+- Steel
+- Ports
+- Data Centers
+- Oil & Gas
+
+Severity legend:
+- Low
+- Medium
+- High
+- Critical
+
+Main layout:
+Left / large:
+- FakeMapPanel
+
+Right / side:
+- Case Feed
+
+FAKE MAP PANEL
+If real map is too complex, create a beautiful fake radar map.
+
+Map design:
+- dark rectangular panel
+- rounded corners
+- subtle world-map-like grid
+- radar rings
+- longitude/latitude lines
+- thermal gradient blobs
+- glowing hotspot markers
+- small labels near markers
+- animated scan line
+- pulsing markers
+
+Use absolute positions for 6 facilities:
+const positions = [
+  { id: "delta-refinery", x: 62, y: 48 },
+  { id: "east-steel-works", x: 47, y: 32 },
+  { id: "north-basin-gas", x: 38, y: 54 },
+  { id: "port-meridian", x: 74, y: 66 },
+  { id: "red-valley-cement", x: 52, y: 44 },
+  { id: "novagrid-data-center", x: 45, y: 24 },
+];
+
+Each marker:
+- color based on severity
+- pulsing animation
+- on hover show small tooltip:
+  facility name
+  type
+  anomaly score
+  severity
+- on click open facility detail page
+
+CASE FEED
+Create a list of recent incidents sorted by anomaly score or date.
+
+Each case card should include:
+- case ID label
+- severity badge
+- incident title
+- facility name
+- country
+- date and time
+- anomaly score
+- one-line summary
+- confidence
+- button: “Investigate”
+
+Cards should feel like intelligence alerts.
+
+Example top label:
+“CASE #001 / CRITICAL / 91 ANOMALY SCORE”
+
+FACILITY DETAIL / CASE FILE PAGE
+This is the most important screen.
+Make it look extremely polished.
+
+When user clicks a facility/case, open a detailed Case File.
+
+Top:
+- Back to Radar button
+- Label: “CASE FILE”
+- Facility name
+- Facility type
+- City and country
+- status badge: Suspicious / Under Watch / Critical / Improving
+- anomaly score displayed large
+- severity badge
+- confidence label
+- last incident date
+
+Header copy example:
+“Thermal activity at this facility has triggered an investigation case based on abnormal heat patterns and anomaly scoring.”
+
+Main layout:
+Use a responsive grid.
+
+Left column:
+1. Evidence Board
+2. Thermal Trend Chart
+3. Incident Timeline
+
+Right column:
+1. AI Investigation Summary
+2. Verdict Panel
+3. Possible Explanations
+4. Carbon Receipt button
+
+AI INVESTIGATION SUMMARY PANEL
+Title:
+“AI Investigation Summary”
+
+Use incident.aiSummary from mock data.
+
+Add small label:
+“Generated from simulated thermal trend, severity, and facility profile.”
+
+EVIDENCE BOARD
+Title:
+“Evidence Board”
+
+Show:
+- Before thermal card
+- After thermal card
+- Evidence notes
+
+Since no real images are used, create simulated thermal satellite cards using CSS gradients.
+
+Before card:
+- dark slate background
+- subtle orange blob
+- label: BEFORE
+- small metadata:
+  “Baseline observation”
+  “Thermal index: [baselineTemp]”
+
+After card:
+- stronger orange/yellow heat blobs
+- label: AFTER
+- small metadata:
+  “Anomaly observation”
+  “Thermal index: [currentTemp]”
+
+Add a central label:
+“Thermal deviation detected”
+
+Add confidence indicator:
+“Evidence confidence: High/Medium/Low”
+
+Add note:
+“Visuals are simulated SatVu-style thermal evidence for MVP demonstration.”
+
+THERMAL VISUAL STYLE
+Use CSS gradients:
+Before:
+radial-gradient(circle at 45% 50%, rgba(255,122,0,0.22), transparent 18%),
+radial-gradient(circle at 68% 35%, rgba(215,38,56,0.15), transparent 14%),
+linear-gradient(135deg, #1E232A, #0B0B0D)
+
+After:
+radial-gradient(circle at 50% 45%, rgba(255,209,102,0.95), transparent 12%),
+radial-gradient(circle at 62% 60%, rgba(255,122,0,0.8), transparent 18%),
+radial-gradient(circle at 35% 62%, rgba(215,38,56,0.55), transparent 16%),
+linear-gradient(135deg, #1E232A, #0B0B0D)
+
+THERMAL TREND CHART
+Use Recharts.
+
+Chart:
+- Line chart
+- 7 data points
+- y-axis thermal index
+- x-axis Day 1 to Day 7
+- use orange/red line
+- highlight last point
+- small annotation:
+“Anomaly threshold crossed”
+
+Panel title:
+“Thermal Activity Trend”
+
+Description:
+“Seven-observation simulated thermal index for the selected case.”
+
+INCIDENT TIMELINE
+Create a vertical timeline.
+
+Use incident.timeline array.
+
+Each timeline item:
+- dot
+- date text
+- event description
+- animated reveal if possible
+
+Title:
+“Incident Timeline”
+
+POSSIBLE EXPLANATIONS PANEL
+Title:
+“Possible Explanations”
+
+Show chips/cards:
+- Production ramp-up
+- Possible flaring
+- Waste heat leakage
+- Irregular night operations
+- Equipment stress
+- Unverified operational event
+
+Highlight the primary possibleCause from selected incident.
+
+Add note:
+“These are hypotheses for investigation, not final conclusions.”
+
+VERDICT PANEL
+Title:
+“Preliminary Verdict”
+
+Show:
+- verdict from incident.verdict
+- confidence meter
+- severity badge
+- anomaly score progress bar
+
+Use serious copy:
+“Based on the simulated thermal trend, this case is classified as suspicious activity requiring further review.”
+
+Verdict values:
+- Suspicious
+- Needs further review
+- Likely operational anomaly
+- Under watch
+- Inconclusive
+
+CARBON RECEIPT BUTTON
+Create a large primary button:
+“Generate Carbon Receipt”
+
+When clicked:
+1. Show loading text for 800ms:
+“Generating evidence receipt…”
+2. Open CarbonReceiptModal
+
+CARBON RECEIPT MODAL
+Create a visually beautiful shareable card.
+
+Modal title:
+“Carbon Receipt”
+
+Subtitle:
+“Public evidence summary for climate accountability.”
+
+Fields:
+- Facility
+- Location
+- Industry type
+- Incident type
+- Date/time
+- Anomaly score
+- Severity
+- Confidence
+- Preliminary verdict
+- Possible cause
+- AI summary
+
+Receipt body example:
+“Thermal evidence suggests a suspicious night-time activity spike consistent with increased industrial output or flare-related heat release.”
+
+Footer:
+“Generated by Carbon Crime Scene — Expose invisible emissions.”
+
+Buttons:
+- Copy Link
+- Download Report
+- Share Case
+- Close
+
+Functionality:
+- Copy Link shows toast: “Case link copied”
+- Download Report shows toast: “Report export coming soon”
+- Share Case shows toast: “Carbon Receipt ready to share”
+
+The receipt card should be visually suitable for screenshots:
+- dark background
+- red border
+- thermal orange glow
+- official-looking metadata
+- case ID
+- timestamp
+
+TOAST COMPONENT
+Create a small toast notification:
+- bottom-right on desktop
+- bottom-center on mobile
+- dark glass background
+- orange/red icon
+- auto-dismiss after 2 seconds
+
+SEVERITY BADGE COMPONENT
+Create reusable severity badge.
+
+Severity styles:
+Low:
+- green or slate
+Medium:
+- amber
+High:
+- orange
+Critical:
+- red
+
+Also create status badges:
+Suspicious:
+- red
+Under Watch:
+- amber
+Critical:
+- red
+Improving:
+- green
+
+MOCK DATA
+Create src/data/mockData.js with the following data exactly:
+
+export const facilities = [
+  {
+    id: "delta-refinery",
+    name: "Delta Refinery",
+    type: "Refinery",
+    country: "United Arab Emirates",
+    city: "Ruwais Industrial Zone",
+    lat: 24.1102,
+    lng: 52.7306,
+    description:
+      "Large coastal refinery complex with repeated thermal activity across processing units and storage infrastructure.",
+    status: "Suspicious",
+    anomalyScore: 91,
+    severity: "Critical",
+    riskLevel: "High",
+    lastIncidentDate: "2026-04-28",
+    baselineTemp: 62,
+    currentTemp: 89,
+    confidence: "High",
+  },
+  {
+    id: "east-steel-works",
+    name: "East Steel Works",
+    type: "Steel Plant",
+    country: "Germany",
+    city: "Duisburg",
+    lat: 51.4344,
+    lng: 6.7623,
+    description:
+      "Integrated steel production site with high-temperature industrial processes and visible production-linked heat patterns.",
+    status: "Under Watch",
+    anomalyScore: 78,
+    severity: "High",
+    riskLevel: "Medium",
+    lastIncidentDate: "2026-04-24",
+    baselineTemp: 57,
+    currentTemp: 74,
+    confidence: "Medium",
+  },
+  {
+    id: "north-basin-gas",
+    name: "North Basin Gas Field",
+    type: "Oil & Gas",
+    country: "Algeria",
+    city: "Hassi Messaoud Region",
+    lat: 31.6739,
+    lng: 6.0729,
+    description:
+      "Remote oil and gas production region with recurring point-source heat events consistent with flare-like activity.",
+    status: "Critical",
+    anomalyScore: 95,
+    severity: "Critical",
+    riskLevel: "High",
+    lastIncidentDate: "2026-04-30",
+    baselineTemp: 49,
+    currentTemp: 93,
+    confidence: "High",
+  },
+  {
+    id: "port-meridian",
+    name: "Port Meridian Terminal",
+    type: "Port",
+    country: "Singapore",
+    city: "Jurong Island",
+    lat: 1.2644,
+    lng: 103.7042,
+    description:
+      "High-activity maritime and logistics terminal with industrial storage, vessel activity, and thermal infrastructure signals.",
+    status: "Suspicious",
+    anomalyScore: 72,
+    severity: "Medium",
+    riskLevel: "Medium",
+    lastIncidentDate: "2026-04-21",
+    baselineTemp: 44,
+    currentTemp: 61,
+    confidence: "Medium",
+  },
+  {
+    id: "red-valley-cement",
+    name: "Red Valley Cement",
+    type: "Cement Plant",
+    country: "Turkey",
+    city: "Konya Province",
+    lat: 37.8715,
+    lng: 32.4846,
+    description:
+      "Cement production facility with kiln-related thermal signatures and periodic high-intensity heat events.",
+    status: "Under Watch",
+    anomalyScore: 83,
+    severity: "High",
+    riskLevel: "High",
+    lastIncidentDate: "2026-04-26",
+    baselineTemp: 54,
+    currentTemp: 80,
+    confidence: "High",
+  },
+  {
+    id: "novagrid-data-center",
+    name: "NovaGrid Data Center",
+    type: "Data Center",
+    country: "Netherlands",
+    city: "Eemshaven",
+    lat: 53.4425,
+    lng: 6.8327,
+    description:
+      "Large-scale computing facility with detectable cooling-related thermal patterns and possible load-driven heat variation.",
+    status: "Improving",
+    anomalyScore: 58,
+    severity: "Low",
+    riskLevel: "Low",
+    lastIncidentDate: "2026-04-18",
+    baselineTemp: 38,
+    currentTemp: 43,
+    confidence: "Low",
+  },
+];
+
+export const incidents = [
+  {
+    id: "incident-001",
+    caseNumber: "CASE #001",
+    facilityId: "delta-refinery",
+    title: "Suspicious Night Heat Spike",
+    date: "2026-04-28",
+    time: "02:13",
+    anomalyScore: 91,
+    severity: "Critical",
+    confidence: "High",
+    possibleCause: "Possible flaring or intensified night operation",
+    verdict: "Suspicious",
+    summary:
+      "Thermal activity increased sharply after midnight, with concentrated heat around processing units and flare-adjacent infrastructure.",
+    aiSummary:
+      "Thermal activity at Delta Refinery increased significantly during night-time hours. The pattern may indicate intensified production, flare-related heat release, or an unreported operational event. Further inspection is recommended.",
+    timeline: [
+      "Apr 24 — Baseline thermal readings stable",
+      "Apr 26 — Mild heat increase detected near processing units",
+      "Apr 28 — Critical night-time heat spike recorded",
+      "Apr 29 — Elevated residual activity remained visible",
+      "Apr 30 — Case escalated for review",
+    ],
+    trend: [42, 44, 46, 49, 67, 88, 91],
+  },
+  {
+    id: "incident-002",
+    caseNumber: "CASE #002",
+    facilityId: "delta-refinery",
+    title: "Repeated Processing Unit Heat Pattern",
+    date: "2026-04-20",
+    time: "23:42",
+    anomalyScore: 84,
+    severity: "High",
+    confidence: "Medium",
+    possibleCause: "Production ramp-up",
+    verdict: "Likely operational anomaly",
+    summary:
+      "A recurring high-temperature pattern appeared across multiple processing areas during late evening observation windows.",
+    aiSummary:
+      "The site shows repeated late-hour thermal activity beyond its previous baseline. While this may be normal production, the timing and intensity make it relevant for continued monitoring.",
+    timeline: [
+      "Apr 15 — Normal thermal baseline",
+      "Apr 17 — Evening heat increase",
+      "Apr 19 — Pattern repeated",
+      "Apr 20 — Anomaly score crossed high threshold",
+    ],
+    trend: [41, 43, 47, 63, 70, 77, 84],
+  },
+  {
+    id: "incident-003",
+    caseNumber: "CASE #003",
+    facilityId: "east-steel-works",
+    title: "Sudden Thermal Ramp-Up",
+    date: "2026-04-24",
+    time: "19:30",
+    anomalyScore: 78,
+    severity: "High",
+    confidence: "Medium",
+    possibleCause: "Increased production activity",
+    verdict: "Needs further review",
+    summary:
+      "Steel plant thermal output increased rapidly compared with the previous seven-day baseline.",
+    aiSummary:
+      "East Steel Works showed a sharp rise in heat intensity consistent with increased industrial activity. The evidence does not confirm excess emissions, but the pattern deserves monitoring due to the facility’s high-carbon production profile.",
+    timeline: [
+      "Apr 18 — Facility within normal range",
+      "Apr 21 — Heat levels began increasing",
+      "Apr 24 — Rapid ramp-up detected",
+      "Apr 25 — Activity remained above baseline",
+    ],
+    trend: [50, 51, 53, 55, 64, 72, 78],
+  },
+  {
+    id: "incident-004",
+    caseNumber: "CASE #004",
+    facilityId: "east-steel-works",
+    title: "After-Hours Industrial Activity",
+    date: "2026-04-12",
+    time: "01:05",
+    anomalyScore: 69,
+    severity: "Medium",
+    confidence: "Medium",
+    possibleCause: "Irregular night operation",
+    verdict: "Inconclusive",
+    summary:
+      "Moderate after-hours heat pattern detected in production zone during a period that usually shows reduced activity.",
+    aiSummary:
+      "The site displayed unusual night-time heat intensity, but the available evidence is not strong enough for a high-confidence verdict. Additional time-series data would improve confidence.",
+    timeline: [
+      "Apr 9 — Low night-time activity",
+      "Apr 10 — No anomaly detected",
+      "Apr 12 — After-hours heat detected",
+      "Apr 13 — Returned near baseline",
+    ],
+    trend: [45, 43, 44, 46, 58, 69, 52],
+  },
+  {
+    id: "incident-005",
+    caseNumber: "CASE #005",
+    facilityId: "north-basin-gas",
+    title: "Possible Repeated Flaring",
+    date: "2026-04-30",
+    time: "03:21",
+    anomalyScore: 95,
+    severity: "Critical",
+    confidence: "High",
+    possibleCause: "Repeated flare-like heat source",
+    verdict: "Suspicious",
+    summary:
+      "Multiple high-intensity point heat sources were detected near gas field infrastructure over several nights.",
+    aiSummary:
+      "The thermal pattern shows recurring intense point-source heat events consistent with flare-like activity. The recurrence and intensity make this a high-priority investigation case.",
+    timeline: [
+      "Apr 22 — First point-source heat event detected",
+      "Apr 24 — Similar night-time event repeated",
+      "Apr 27 — Heat intensity increased",
+      "Apr 30 — Critical flare-like signature detected",
+    ],
+    trend: [48, 73, 51, 78, 82, 90, 95],
+  },
+  {
+    id: "incident-006",
+    caseNumber: "CASE #006",
+    facilityId: "north-basin-gas",
+    title: "Remote Site Heat Persistence",
+    date: "2026-04-17",
+    time: "04:08",
+    anomalyScore: 87,
+    severity: "High",
+    confidence: "High",
+    possibleCause: "Persistent combustion or venting-related activity",
+    verdict: "Suspicious",
+    summary:
+      "Heat persisted longer than expected across a remote industrial zone with limited surrounding activity.",
+    aiSummary:
+      "The detected heat pattern persisted across multiple observations and does not resemble temporary vehicle or ambient effects. This is a strong candidate for further emissions investigation.",
+    timeline: [
+      "Apr 13 — Remote zone inactive",
+      "Apr 15 — New point-source heat detected",
+      "Apr 16 — Heat remained visible",
+      "Apr 17 — Persistence crossed alert threshold",
+    ],
+    trend: [39, 42, 57, 71, 79, 85, 87],
+  },
+  {
+    id: "incident-007",
+    caseNumber: "CASE #007",
+    facilityId: "port-meridian",
+    title: "Abnormal After-Hours Port Activity",
+    date: "2026-04-21",
+    time: "00:44",
+    anomalyScore: 72,
+    severity: "Medium",
+    confidence: "Medium",
+    possibleCause: "Ship idling, cargo movement, or terminal activity",
+    verdict: "Needs further review",
+    summary:
+      "Port terminal heat activity rose during late-night hours across vessel and logistics zones.",
+    aiSummary:
+      "Port Meridian Terminal showed elevated heat signatures outside typical activity windows. Possible explanations include ship idling, terminal operations, or nearby industrial activity.",
+    timeline: [
+      "Apr 16 — Normal port heat profile",
+      "Apr 19 — Mild elevation near berth zone",
+      "Apr 21 — After-hours anomaly detected",
+      "Apr 22 — Moderate residual activity",
+    ],
+    trend: [37, 40, 42, 44, 59, 72, 63],
+  },
+  {
+    id: "incident-008",
+    caseNumber: "CASE #008",
+    facilityId: "red-valley-cement",
+    title: "Kiln Heat Surge",
+    date: "2026-04-26",
+    time: "18:12",
+    anomalyScore: 83,
+    severity: "High",
+    confidence: "High",
+    possibleCause: "Cement kiln activity increase",
+    verdict: "Likely operational anomaly",
+    summary:
+      "A high-temperature surge appeared around the kiln zone, significantly above recent baseline activity.",
+    aiSummary:
+      "Red Valley Cement displayed a clear kiln-zone heat increase. Cement production is heat-intensive, so this may indicate a production ramp-up rather than an abnormal event. The carbon relevance remains high due to the sector profile.",
+    timeline: [
+      "Apr 21 — Baseline kiln activity",
+      "Apr 23 — Gradual heat increase",
+      "Apr 26 — High thermal surge detected",
+      "Apr 27 — Sustained elevated output",
+    ],
+    trend: [52, 55, 57, 61, 74, 83, 79],
+  },
+  {
+    id: "incident-009",
+    caseNumber: "CASE #009",
+    facilityId: "red-valley-cement",
+    title: "Sustained Elevated Output",
+    date: "2026-04-15",
+    time: "16:28",
+    anomalyScore: 76,
+    severity: "Medium",
+    confidence: "Medium",
+    possibleCause: "Extended production cycle",
+    verdict: "Under watch",
+    summary:
+      "Thermal intensity remained above baseline for multiple consecutive observations.",
+    aiSummary:
+      "The facility did not show a single extreme spike, but sustained elevated output may indicate a prolonged production cycle. This pattern is useful for tracking emissions-related activity over time.",
+    timeline: [
+      "Apr 10 — Normal range",
+      "Apr 12 — Output rose above baseline",
+      "Apr 14 — Elevated thermal signature persisted",
+      "Apr 15 — Case opened for monitoring",
+    ],
+    trend: [48, 50, 62, 65, 69, 74, 76],
+  },
+  {
+    id: "incident-010",
+    caseNumber: "CASE #010",
+    facilityId: "novagrid-data-center",
+    title: "Cooling Load Increase",
+    date: "2026-04-18",
+    time: "14:55",
+    anomalyScore: 58,
+    severity: "Low",
+    confidence: "Low",
+    possibleCause: "Higher compute load or cooling demand",
+    verdict: "Inconclusive",
+    summary:
+      "Mild increase in thermal activity detected around cooling infrastructure, below high-risk threshold.",
+    aiSummary:
+      "NovaGrid Data Center showed a small increase in heat around likely cooling systems. Current evidence is low severity, but repeated increases could help track energy demand patterns over time.",
+    timeline: [
+      "Apr 12 — Stable baseline",
+      "Apr 15 — Slight cooling-zone increase",
+      "Apr 18 — Low-severity alert generated",
+      "Apr 19 — Activity returned near baseline",
+    ],
+    trend: [31, 33, 34, 36, 41, 58, 42],
+  },
+];
+
+export const getFacilityById = (id) => {
+  return facilities.find((facility) => facility.id === id);
+};
+
+export const getIncidentsByFacilityId = (facilityId) => {
+  return incidents.filter((incident) => incident.facilityId === facilityId);
+};
+
+export const getPrimaryIncidentForFacility = (facilityId) => {
+  return incidents.find((incident) => incident.facilityId === facilityId);
+};
+
+export const getIncidentById = (id) => {
+  return incidents.find((incident) => incident.id === id);
+};
+
+export const getFacilityForIncident = (incident) => {
+  return facilities.find((facility) => facility.id === incident.facilityId);
+};
+
+BUILD ORDER / PRIORITY
+Prioritize demo impact in this order:
+1. Landing page visual quality
+2. Hotspot Radar
+3. Facility Detail / Case File
+4. Evidence Board
+5. Thermal Trend Chart
+6. Carbon Receipt Modal
+7. Case Feed
+8. Responsive polish
+
+The facility detail page, evidence board, thermal anomaly visuals, and Carbon Receipt must look polished and impressive.
+
+FUNCTIONAL REQUIREMENTS
+The app must work end-to-end:
+1. User lands on homepage
+2. Clicks Open Hotspot Radar
+3. Sees hotspot map and case feed
+4. Clicks Delta Refinery or any case
+5. Sees detailed case file
+6. Clicks Generate Carbon Receipt
+7. Receipt modal opens
+8. Copy/share/download buttons trigger toast notifications
+9. Back button returns to radar
+
+DEMO DEFAULT
+Make Delta Refinery the best-looking default sample case.
+It should have:
+- Critical severity
+- anomaly score 91
+- strong before/after thermal evidence
+- strong AI summary
+- impressive receipt card
+
+RESPONSIVE REQUIREMENTS
+The app must work well on:
+- desktop
+- tablet
+- mobile
+
+Mobile:
+- stack grids vertically
+- map remains scrollable or compressed
+- case cards full width
+- receipt modal fits screen
+- navbar collapses or simplifies
+
+ACCESSIBILITY
+- Buttons must have clear labels
+- Text must have good contrast
+- Do not rely only on color for severity; include text labels
+- Modal should have close button
+- Use semantic headings
+
+PITCH CONTENT INSIDE APP
+Add a section or small “Pitch Mode” card somewhere on the landing page or about section with this:
+
+“Carbon emissions are invisible, but industrial heat leaves evidence. Carbon Crime Scene turns suspicious thermal activity into public climate case files. It is not a generic climate dashboard. It is a forensic evidence platform for carbon accountability.”
+
+FOOTER
+Footer should include:
+- Carbon Crime Scene
+- “Expose invisible emissions.”
+- Disclaimer:
+“This MVP uses simulated SatVu-style thermal intelligence for demonstration purposes. Carbon Crime Scene highlights suspicious patterns for investigation and does not make final legal or regulatory determinations.”
+
+OPTIONAL EXTRA FEATURES IF TIME ALLOWS
+Add:
+- Search facilities
+- Filter by severity
+- Filter by industry
+- Save case button
+- Print receipt button using window.print()
+- “Viewed cases” count in localStorage
+- animated “scanning satellite pass” on map
+
+VERY IMPORTANT
+Do not build a plain dashboard.
+Do not build a generic carbon calculator.
+Do not make it look like a standard SaaS template.
+
+Make it feel unique, cinematic, investigative, and powerful.
+
+Final user experience should feel like:
+“I am investigating hidden industrial carbon activity using satellite heat evidence.”

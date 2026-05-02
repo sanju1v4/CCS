@@ -1,25 +1,40 @@
-import { Incident } from "@/data/mockData";
+import { Incident, getFacilityById } from "@/data/mockData";
 import { Link } from "wouter";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
-import { Card, CardContent } from "@/components/ui/card";
 
 export function CaseFeed({ incidents }: { incidents: Incident[] }) {
   return (
-    <div className="space-y-4">
-      {incidents.map((incident) => (
-        <Link key={incident.id} href={`/case/${incident.facilityId}`}>
-          <Card className="cursor-pointer hover:bg-muted/20 transition-colors border-border/50 hover:border-border">
-            <CardContent className="p-4">
-              <div className="flex justify-between items-start mb-2">
-                <div className="font-mono text-xs text-muted-foreground">{new Date(incident.date).toISOString().split('T')[0]}</div>
+    <div className="space-y-3">
+      {incidents.map((incident) => {
+        const facility = getFacilityById(incident.facilityId);
+        return (
+          <Link key={incident.id} href={`/case/${incident.facilityId}`}>
+            <div className="group cursor-pointer p-4 border border-border/60 bg-card/40 backdrop-blur hover:border-primary/60 hover:shadow-[0_0_18px_rgba(255,122,0,0.15)] transition-all">
+              <div className="flex items-center justify-between mb-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <span className="text-primary">{incident.caseNumber}</span>
                 <SeverityBadge severity={incident.severity} />
               </div>
-              <h3 className="font-medium text-foreground mb-1">{incident.title}</h3>
-              <p className="text-sm text-muted-foreground line-clamp-2">{incident.summary}</p>
-            </CardContent>
-          </Card>
-        </Link>
-      ))}
+              <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                {incident.title}
+              </h3>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                {facility?.name} · {facility?.country}
+              </div>
+              <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
+                {incident.summary}
+              </p>
+              <div className="flex items-center justify-between pt-2 border-t border-border/40 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <span>
+                  {incident.date} · {incident.time}
+                </span>
+                <span className="text-primary font-bold">
+                  ANOMALY {incident.anomalyScore}
+                </span>
+              </div>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }
