@@ -57,7 +57,7 @@ export default function HotspotRadar() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative">
-      <div className="noise-overlay" />
+      
       <Navbar />
 
       <main className="flex-1 container max-w-screen-2xl mx-auto px-4 py-8 relative z-10">
@@ -69,7 +69,9 @@ export default function HotspotRadar() {
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-primary mb-2">
             LIVE FORENSIC FEED · {filteredFacilities.length} FACILITIES
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Hotspot Radar</h1>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-[-0.035em] leading-none">
+            Hotspot <span className="display italic text-primary">Radar</span>
+          </h1>
           <p className="text-muted-foreground mt-2 max-w-2xl">
             Industrial facilities with suspicious thermal activity, ranked by anomaly score.
           </p>

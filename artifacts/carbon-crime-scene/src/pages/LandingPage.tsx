@@ -56,7 +56,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-hidden">
-      <div className="noise-overlay" />
+      
       <Navbar />
 
       <main className="flex-1 relative z-10">
@@ -115,13 +115,15 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.95] mb-6">
+              <h1 className="text-6xl md:text-8xl lg:text-[9rem] font-bold tracking-[-0.04em] leading-[0.88] mb-6">
                 Carbon
                 <br />
-                <span className="text-primary">Crime Scene</span>
+                <span className="display italic text-primary" style={{ textShadow: "0 0 60px rgba(255,122,0,0.35)" }}>
+                  Crime Scene
+                </span>
               </h1>
-              <p className="text-2xl md:text-3xl font-semibold text-foreground/90 mb-5 tracking-tight">
-                Expose invisible emissions.
+              <p className="text-2xl md:text-3xl font-medium text-foreground/95 mb-5 tracking-tight">
+                Expose <span className="text-primary">invisible</span> emissions.
               </p>
               <p className="text-lg text-muted-foreground max-w-2xl mb-4 leading-relaxed">
                 Most carbon activity is hidden from public view. Carbon Crime Scene turns

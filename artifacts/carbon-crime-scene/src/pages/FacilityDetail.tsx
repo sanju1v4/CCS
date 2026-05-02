@@ -51,7 +51,7 @@ export default function FacilityDetail() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative">
-      <div className="noise-overlay" />
+      
       <Navbar />
 
       <main className="flex-1 container max-w-screen-xl mx-auto px-4 py-8 relative z-10">
@@ -79,7 +79,7 @@ export default function FacilityDetail() {
                 </div>
                 <StatusBadge status={facility.status} />
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-[-0.03em] mb-2 leading-[0.95]">
                 {facility.name}
               </h1>
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground flex-wrap">

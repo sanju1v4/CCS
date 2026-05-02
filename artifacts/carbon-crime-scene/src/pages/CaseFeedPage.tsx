@@ -27,7 +27,7 @@ export default function CaseFeedPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <div className="noise-overlay" />
+      
       <Navbar />
       <main className="flex-1 container max-w-screen-xl mx-auto px-4 py-10 relative z-10">
         <motion.div
@@ -38,7 +38,9 @@ export default function CaseFeedPage() {
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-primary mb-2">
             EVIDENCE LEDGER · {incidents.length} TOTAL CASES
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Case Feed</h1>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-[-0.035em] leading-none">
+            Case <span className="display italic text-primary">Feed</span>
+          </h1>
           <p className="text-muted-foreground mt-2 max-w-2xl">
             Suspicion is not a verdict. Evidence is where it begins. Every entry below was flagged
             by automated thermal forensics and is awaiting analyst review.

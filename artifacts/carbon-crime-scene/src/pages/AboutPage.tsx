@@ -32,7 +32,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative">
-      <div className="noise-overlay" />
+      
       <Navbar />
 
       <main className="flex-1 container max-w-screen-xl mx-auto px-4 py-16 relative z-10">
