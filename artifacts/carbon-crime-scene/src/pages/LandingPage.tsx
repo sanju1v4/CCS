@@ -62,16 +62,34 @@ export default function LandingPage() {
       <main className="flex-1 relative z-10">
         {/* HERO */}
         <section className="relative pt-24 pb-24 md:pt-36 md:pb-40 px-4 overflow-hidden">
-          <div className="absolute inset-0 -z-10 dot-grid opacity-40" />
+          {/* NASA Black Marble (Earth at Night) base layer */}
+          <div
+            className="absolute inset-0 -z-20 bg-center bg-cover"
+            style={{
+              backgroundImage: "url('/earth-night.jpg')",
+              filter: "brightness(0.85) contrast(1.1) saturate(1.05)",
+            }}
+            aria-hidden
+          />
+          {/* Readability gradient: darken the top-left where the text sits, fade to reveal earth on the right */}
+          <div
+            className="absolute inset-0 -z-10 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(105deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.82) 35%, rgba(0,0,0,0.55) 65%, rgba(0,0,0,0.35) 100%)",
+            }}
+            aria-hidden
+          />
+          {/* Subtle dot grid + thermal glows kept on top of the imagery */}
+          <div className="absolute inset-0 -z-10 dot-grid opacity-20 pointer-events-none" />
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 2 }}
-            className="absolute inset-0 -z-10"
+            className="absolute inset-0 -z-10 pointer-events-none mix-blend-screen"
           >
-            <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] rounded-full bg-primary/15 blur-[120px] animate-thermal-drift" />
-            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-destructive/15 blur-[100px] animate-thermal-drift-slow" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-chart-3/10 blur-[80px]" />
+            <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[120px] animate-thermal-drift" />
+            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-destructive/10 blur-[100px] animate-thermal-drift-slow" />
           </motion.div>
 
           <div className="absolute inset-0 -z-10 pointer-events-none">
