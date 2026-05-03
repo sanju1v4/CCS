@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { HotspotMap } from "@/components/dashboard/HotspotMap";
+import { LeafletMap } from "@/components/dashboard/LeafletMap";
+import { RealDataRoadmap } from "@/components/dashboard/RealDataRoadmap";
 import { CaseFeed } from "@/components/dashboard/CaseFeed";
 import { facilities, incidents } from "@/data/mockData";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -188,7 +189,7 @@ export default function HotspotRadar() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 relative">
-            <HotspotMap
+            <LeafletMap
               facilities={filteredFacilities}
               scanning={scanState === "scanning"}
               highlightIds={top3Ids}
@@ -358,6 +359,10 @@ export default function HotspotRadar() {
               )}
             </AnimatePresence>
           </aside>
+        </div>
+
+        <div className="mt-10">
+          <RealDataRoadmap />
         </div>
       </main>
 
